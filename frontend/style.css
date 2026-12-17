@@ -1,0 +1,112 @@
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0, 0, 1),
+              transform 0.65s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Continuous Rotating Icons */
+@keyframes spin360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icon-spin-slow {
+  display: inline-block;
+  animation: spin360 6s linear infinite;
+}
+
+.icon-rotate-continuous {
+  display: inline-block;
+  animation: spin360 4.5s linear infinite;
+}
+
+.skill-icon {
+  display: inline-block;
+  font-size: 2.15rem;
+  animation: spin360 9s linear infinite;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  animation-duration: 1.4s;
+  transform: scale(1.15);
+}
+
+/* Rotate on hover */
+.icon-hover-rotate {
+  display: inline-block;
+  transition: transform 0.45s ease;
+}
+
+a:hover .icon-hover-rotate,
+button:hover .icon-hover-rotate,
+p:hover .icon-hover-rotate {
+  transform: rotate(360deg);
+}
+
+/* Floating profile card */
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-card {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+/* Bounce arrow */
+@keyframes bounceY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.icon-bounce-slow {
+  animation: bounceY 1.5s ease-in-out infinite;
+}
+
+/* Resume Jump Animation */
+@keyframes resumeJump {
+  0%, 70%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  78% {
+    transform: translateY(-12px) scale(1.03);
+  }
+  86% {
+    transform: translateY(0) scale(0.98);
+  }
+  92% {
+    transform: translateY(-6px) scale(1.01);
+  }
+}
+
+.resume-jump-btn {
+  animation: resumeJump 3.2s ease-in-out infinite;
+}
+
+.resume-jump-box {
+  animation: floatY 4.2s ease-in-out infinite;
+}
+
+.resume-jump-box.jump-active {
+  animation: resumeJump 1.1s ease-in-out 2;
+}
